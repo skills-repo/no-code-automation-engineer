@@ -1,0 +1,14 @@
+{
+  "workflow_name": "example-webhook-to-slack",
+  "trigger": "webhook: /hooks/example",
+  "inputs": {"event_id": "string", "payload": "object"},
+  "outputs": {"accepted": "boolean", "message_id": "string"},
+  "credentials": [
+    {"type": "slackApi", "label": "团队 Slack（用户自行创建）"}
+  ],
+  "error_path": {"status_code": 500, "on_error": true, "error_workflow": "global-error-handler"},
+  "test_evidence": "pinned sample 2026-12-06：成功 1 例 / 4xx 1 例 / 5xx 1 例",
+  "known_limits": "不处理超过 100KB 的 payload；上游字段漂移需人工复核",
+  "owner": "自动化小组",
+  "status": "ready_to_publish"
+}
